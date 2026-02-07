@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🌹</title>
+    <style>
+        body { background: #fff0f3; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        .hidden { display: none; }
+        .rose { font-size: 60px; margin-bottom: 10px; }
+        h1 { color: #ff4d6d; font-size: 20px; }
+        input { width: 80%; padding: 10px; margin: 15px 0; border: 1px solid #ddd; border-radius: 10px; }
+        button { background: #ff4d6d; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+        #noBtn { position: absolute; background: #888; transition: 0.2s; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #ff4d6d; border-radius: 50%; width: 40px; height: 40px; animation: spin 2s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="loading" class="card">
+        <div class="rose">🌹</div>
+        <div class="loader"></div>
+        <p>GROWING YOUR ROSE...</p>
+    </div>
+
+    <div id="nameInput" class="card hidden">
+        <div class="rose">🌹</div>
+        <h1>Wait!</h1>
+        <p>Who should I give this rose to?</p>
+        <input type="text" id="userName" placeholder="Enter name...">
+        <br>
+        <button onclick="goToProposal()">Give Rose 🌹</button>
+    </div>
+
+    <div id="proposal" class="card hidden">
+        <div class="rose">🌹</div>
+        <h1 id="proposalText">For You, </h1>
+        <p>Will you accept this rose?</p>
+        <div style="margin-top: 50px;">
+            <button id="yesBtn" onclick="accepted()">Yes, I will! ❤️</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Loading time
+        setTimeout(() => {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('nameInput').classList.remove('hidden');
+        }, 3000);
+
+        function goToProposal() {
+            let name = document.getElementById('userName').value;
+            if(name == "") name = "Someone Special";
+            document.getElementById('proposalText').innerText += name;
+            document.getElementById('nameInput').classList.add('hidden');
+            document.getElementById('proposal').classList.remove('hidden');
+        }
+
+        function moveNo() {
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 100);
+            document.getElementById('noBtn').style.left = x + 'px';
+            document.getElementById('noBtn').style.top = y + 'px';
+        }
+
+        function accepted() {
+            document.getElementById('proposal').innerHTML = "<h1>Yay! Happy Rose Day! 💖</h1><div class='rose'>🌹✨</div>";
+        }
+    </script>
+</body>
+</html>
